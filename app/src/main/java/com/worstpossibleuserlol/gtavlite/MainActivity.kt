@@ -21,6 +21,7 @@ import java.io.File
 import com.worstpossibleuserlol.gtavlite.compat.DeviceSnapshot
 import com.worstpossibleuserlol.gtavlite.compat.VulkanProbe
 import com.worstpossibleuserlol.gtavlite.diagnostics.ThermalBudgetSnapshot
+import com.worstpossibleuserlol.gtavlite.diagnostics.DiagnosticReportExporter
 import com.worstpossibleuserlol.gtavlite.storage.GameFolderRepository
 import java.util.concurrent.Executors
 
@@ -37,9 +38,12 @@ class MainActivity : Activity() {
     private val worker = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
     @Volatile private var activeScanSignal: CancellationSignal? = null
+    @Volatile private var latestVulkanJson: String? = null
+    private var pendingDiagnosticsExport: String? = null
 
     companion object {
         private const val REQUEST_PICK_GAME_FOLDER = 4101
+        private const val REQUEST_EXPORT_DIAGNOSTICS = 4102
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -114,6 +118,7 @@ class MainActivity : Activity() {
         page.addView(actionButton("Select local folder") { chooseGameFolder() }, marginParams(bottom = 8))
         page.addView(actionButton("Scan folder metadata") { scanSelectedFolder() }, marginParams(bottom = 8))
         page.addView(actionButton("Cancel scan") { activeScanSignal?.cancel() }, marginParams(bottom = 8))
+        page.addView(actionButton("Export diagnostics JSON") { exportDiagnostics() }, marginParams(bottom = 8))
         page.addView(actionButton("Forget folder access") {
             folderRepository.forgetFolder()
             folderStatus.text = "Saved folder permission removed."
@@ -179,6 +184,7 @@ class MainActivity : Activity() {
         worker.execute {
             val result = runCatching {
                 val raw = VulkanProbe.nativeCollect()
+                latestVulkanJson = raw
                 val json = JSONObject(raw)
                 val reportDirectory = File(filesDir, "diagnostics").apply { mkdirs() }
                 val reportFile = File(reportDirectory, "vulkan-inventory-${System.currentTimeMillis()}.json")
@@ -212,6 +218,28 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun exportDiagnostics() {
+        val report = runCatching {
+            DiagnosticReportExporter.build(
+                context = this,
+                device = DeviceSnapshot.collect(this),
+                thermal = ThermalBudgetSnapshot.collect(this),
+                vulkanJson = latestVulkanJson,
+            )
+        }.getOrElse { error ->
+            folderStatus.text = "Could not prepare diagnostics: " + error.javaClass.simpleName
+            return
+        }
+
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "application/json"
+            putExtra(Intent.EXTRA_TITLE, "gtav-lite-diagnostics.json")
+        }
+        pendingDiagnosticsExport = report
+        @Suppress("DEPRECATION")
+        startActivityForResult(intent, REQUEST_EXPORT_DIAGNOSTICS)
+    }
     private fun actionButton(label: String, action: () -> Unit): Button =
         Button(this).apply {
             text = label
@@ -233,6 +261,24 @@ class MainActivity : Activity() {
     @Deprecated("Uses the platform document-tree picker for broad Android compatibility.")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_EXPORT_DIAGNOSTICS) {
+            val report = pendingDiagnosticsExport
+            pendingDiagnosticsExport = null
+            if (resultCode != RESULT_OK || data?.data == null) {
+                folderStatus.text = "Diagnostics export cancelled."
+                return
+            }
+            val uri = data.data!!
+            try {
+                contentResolver.openOutputStream(uri, "w")?.bufferedWriter(Charsets.UTF_8)?.use {
+                    it.write(report ?: error("No pending diagnostics report"))
+                } ?: error("Android did not provide an output stream")
+                folderStatus.text = "Diagnostics JSON exported. Review it before sharing."
+            } catch (error: Exception) {
+                folderStatus.text = "Export failed: " + error.javaClass.simpleName
+            }
+            return
+        }
         if (requestCode != REQUEST_PICK_GAME_FOLDER || resultCode != RESULT_OK) return
         val uri: Uri = data?.data ?: run {
             folderStatus.text = "No folder was returned by Android."
