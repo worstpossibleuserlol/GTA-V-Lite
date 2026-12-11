@@ -1,26 +1,23 @@
 #!/usr/bin/env python3
-"""Dependency-free validation for the GTA V Lite repository bootstrap."""
-
+"""Dependency-free structure and UI validation for the GTA V Lite repository."""
 from __future__ import annotations
-
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_FILES = (
-    "README.md",
-    "SECURITY.md",
-    "CONTRIBUTING.md",
-    "docs/compatibility/README.md",
-    "docs/compatibility/device-matrix.md",
-    "docs/compatibility/runtime-requirements.md",
-    "docs/storage/24gb-target.md",
-    "docs/architecture/overview.md",
-    "docs/ui/screen-spec.md",
-    "ui/prototype/index.html",
-    "ui/prototype/styles.css",
-    "ui/prototype/app.js",
+    "README.md", "SECURITY.md", "CONTRIBUTING.md",
+    "docs/compatibility/README.md", "docs/compatibility/device-matrix.md",
+    "docs/compatibility/runtime-requirements.md", "docs/compatibility/mali-g610-test-plan.md",
+    "docs/compatibility/vulkan-probe.md", "docs/storage/24gb-target.md",
+    "docs/storage/package-audit.md", "docs/architecture/overview.md",
+    "docs/architecture/android-lifecycle.md", "docs/ui/screen-spec.md",
+    "native/vulkan-probe/CMakeLists.txt", "native/vulkan-probe/src/vulkan_probe.cpp",
+    "tools/file_audit/audit_directory.py", "tools/compatibility/collect_adb_report.py",
+    "tools/performance/analyze_frame_times.py", "tests/unit/test_audit_directory.py",
+    "tests/unit/test_adb_report.py", "tests/unit/test_frame_time_analysis.py",
+    "ui/prototype/index.html", "ui/prototype/styles.css", "ui/prototype/app.js",
 )
 
 class PrototypeParser(HTMLParser):
@@ -43,7 +40,6 @@ def main() -> int:
         for item in missing:
             print(f" - {item}")
         return 1
-
     html_path = ROOT / "ui/prototype/index.html"
     parser = PrototypeParser()
     try:
@@ -52,15 +48,13 @@ def main() -> int:
     except Exception as exc:
         print(f"HTML parse failed: {exc}")
         return 1
-
     if parser.errors:
         print("HTML checks failed:")
         for error in parser.errors:
             print(f" - {error}")
         return 1
-
-    print(f"Repository bootstrap checks passed. Parsed {html_path.relative_to(ROOT)}.")
-    print("This does not build an APK or validate a GTA V runtime.")
+    print(f"Repository structure checks passed. Parsed {html_path.relative_to(ROOT)}.")
+    print("This does not build an APK, native Vulkan library, or GTA V runtime.")
     return 0
 
 if __name__ == "__main__":
