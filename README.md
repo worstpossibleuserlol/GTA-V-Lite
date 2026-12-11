@@ -1,6 +1,6 @@
 # GTA V Lite — Android Port Research & Development
 
-> Compatibility first. This is the engineering foundation for investigating an Android ARM64 port. It is not a completed port, APK, emulator, or playable build.
+> Compatibility first. This is an engineering research repository for investigating an Android ARM64 port. It is not a completed port, emulator, playable build, or released APK.
 
 ## Target compatibility
 
@@ -18,7 +18,24 @@
 
 A target is not a support claim. Read the [compatibility overview](docs/compatibility/README.md) and [Mali-G610 test plan](docs/compatibility/mali-g610-test-plan.md).
 
-## Useful developer tools
+## 30 new engineering features
+
+The integrated feature pack adds 30 useful local capabilities across compatibility, package safety, benchmark quality, graphics budgeting, APK auditing, and repository guardrails.
+
+**Start here:** [30-feature index](docs/feature-pack/30-features.md).
+
+### Main tools
+
+- **Device qualification:** validate device profiles, compare ADB reports, create fail-closed inventory assessments, lint compatibility evidence, and generate device matrices.
+- **Package safety:** diff SHA-256 manifests, estimate staging space, detect filename collisions, validate paths, and inspect ZIP catalogs without extracting.
+- **Benchmark quality:** validate metadata, reject incomparable runs, gate P95/P99 and memory regressions, calculate frame budgets, and summarize telemetry.
+- **Graphics budgets:** estimate resolution/pixel counts, framebuffer memory, texture/mipmap memory, compare profiles, and evaluate required Vulkan features.
+- **Android artifacts:** audit APK structure, inventory native ABIs, inspect ARM64 ELF identity, flag unsafe/duplicate entries, and verify artifact hashes.
+- **Repository quality:** check Markdown links, flag oversized/proprietary files, scan for likely secrets with redacted output, validate release evidence, and inventory declared dependencies.
+
+See [Developer Tools](tools/README.md) for commands and limitations. All new tools are local, read-only analyzers; they do not download, extract, execute, or modify game data.
+
+## Existing developer tools
 
 ### Local package audit
 `python -m tools.file_audit.audit_directory /path/to/folder --output audit.json`
@@ -30,7 +47,7 @@ Reports exact bytes, decimal GB, extension totals, largest files, and remaining 
 
 `python -m tools.package.manifest verify /path/to/folder local-manifest.json`
 
-Creates and verifies local SHA-256 file manifests. Use only for local integrity checking; manifests expose relative filenames and hashes, so do not publish proprietary inventories.
+Creates and verifies local SHA-256 file manifests. Keep manifests private when they relate to proprietary content.
 
 ### Android device report
 `python tools/compatibility/collect_adb_report.py --output device-report.json`
@@ -40,30 +57,12 @@ Collects basic Android properties and ABI through read-only ADB queries. Does no
 ### Vulkan inventory probe
 Source: `native/vulkan-probe/`. Designed to enumerate physical-device properties, driver/API values, core features, memory heaps, queue families, selected format capabilities, limits, and extensions. JNI/CMake source is included but **has not been built or run**. It does not test presentation, shaders, renderer startup, or gameplay.
 
-### Vulkan requirement evaluator
-`python tools/compatibility/evaluate_vulkan_requirements.py vulkan-report.json renderer-requirements.json --output preflight.json`
-
-Compares a native Vulkan inventory with a requirement file from the exact renderer/runtime. The checked-in example is intentionally incomplete and the tool refuses it. A pass means inventory requirements only; it does not prove renderer startup or game compatibility.
-
-### Frame-time analysis
+### Existing performance and graphics tools
 `python tools/performance/analyze_frame_times.py capture.csv --output report.json`
 
-Calculates mean/median/P90/P95/P99/max frame times, slow-frame counts, and optional memory/temperature summaries.
-
-### Frame-time comparison
-`python tools.performance.compare_reports before.json after.json`
-
-Compares analyzer reports. Only meaningful when test scenes, device, driver, runtime, and settings match.
-
-### Graphics-profile validation
 `python tools.config.validate_graphics_profile config/profiles/low.json`
 
-Checks the proposed JSON profile structure. A valid config does not mean the renderer or device supports every option.
-
-### Diagnostic redaction
-`python tools.diagnostics.redact_json_report raw-report.json --output redacted-report.json`
-
-Redacts sensitive JSON fields by key. It is not a guarantee that arbitrary free-text paths or personal data are removed; review manually before sharing.
+Calculates frame-time statistics and validates proposed graphics-profile structure. A passing config does not prove renderer/device support.
 
 ## Project direction
 
@@ -81,16 +80,12 @@ Redacts sensitive JSON fields by key. It is not a guarantee that arbitrary free-
 
 | Area | Status |
 |---|---|
-| Compatibility and architecture documentation | Added |
-| ADB property collector | Code added; unit tests |
-| Read-only package auditor | Code added; unit tests |
-| SHA-256 manifest utility | Code added; unit tests |
-| Frame-time analyzer/comparison | Code added; unit tests |
-| Graphics profile validator | Code added; unit tests |
-| JSON diagnostic redactor | Code added; unit tests |
-| Native Vulkan inventory probe | Source added; not built |
+| Compatibility, architecture, and workstream documentation | Added |
+| Existing ADB, package, manifest, graphics, performance, and diagnostic tools | Code added; unit tests |
+| 30-feature engineering tool pack | Source and unit tests added; CI validation required on each commit |
+| Native Vulkan inventory probe | Source added; not built or run |
 | Launcher UI | Browser prototype only |
-| Native Android Gradle app | Not scaffolded |
+| Native Android Gradle app | Not scaffolded on main |
 | Runtime foundation | Research only |
 | Game-data importer | Specification only |
 | 24 GB package | Target only; no package exists |
@@ -109,19 +104,27 @@ Open `http://localhost:8000`.
 ## Repository layout
 
 - `.github/` — issue templates, Dependabot, CI.
-- `android/` — planned Android launcher and JNI bridge.
+- `android/` — Android platform compatibility source and planned launcher integration.
 - `assets/` — project-owned UI assets only.
-- `config/` — device target and proposed graphics profiles.
+- `config/` — device targets and proposed graphics profiles.
 - `docs/` — compatibility, architecture, storage, performance, testing, security, release.
 - `native/vulkan-probe/` — Android NDK Vulkan inventory source.
 - `scripts/` — repository validation.
-- `tools/` — package audit, manifest, ADB report, graphics config, performance, diagnostics.
-- `tests/` — automated Python unit tests.
-- `workstreams/` — focused development branches.
+- `tools/` — local package, compatibility, graphics, performance, APK, diagnostics, and quality tools.
+- `tests/` — automated Python unit tests and device-test plans.
 
 ## Workstream branches
 
-Eighteen focused branches cover compatibility, requirements, Android runtime, Mali/Vulkan, renderer evaluation, storage import, 24 GB packaging, launcher UI, touch controls, controller input, graphics profiles, audio, performance, diagnostics, CI, security/licensing, multiplayer research, and documentation.
+The 18 original focused workstreams remain. Six additional feature branches were added:
+
+- [qualification/4521](https://github.com/worstpossibleuserlol/GTA-V-Lite/tree/qualification/4521)
+- [storage-safety/7734](https://github.com/worstpossibleuserlol/GTA-V-Lite/tree/storage-safety/7734)
+- [benchmark-quality/2186](https://github.com/worstpossibleuserlol/GTA-V-Lite/tree/benchmark-quality/2186)
+- [render-budget/5309](https://github.com/worstpossibleuserlol/GTA-V-Lite/tree/render-budget/5309)
+- [android-apk-quality/6412](https://github.com/worstpossibleuserlol/GTA-V-Lite/tree/android-apk-quality/6412)
+- [feature-pack/30-useful-features](https://github.com/worstpossibleuserlol/GTA-V-Lite/tree/feature-pack/30-useful-features)
+
+Together, the repository has 24 focused project workstreams. New tool code is integrated into `main`; the branches preserve focused development checkpoints.
 
 ## Legal and repository safety
 

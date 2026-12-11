@@ -28,11 +28,11 @@ jobs:
         run: python -m compileall -q scripts tools tests
       - name: Run repository checks
         run: python scripts/check_repository.py
+      - name: Check internal Markdown links
+        run: python -m tools.quality.repository_guard links .
+      - name: Scan public repository contents
+        run: python -m tools.quality.repository_guard scan .
+      - name: Scan for likely exposed secrets
+        run: python -m tools.quality.repository_guard secrets .
       - name: Run available unit tests
-        shell: bash
-        run: |
-          if find tests/unit -maxdepth 1 -type f -name 'test_*.py' -print -quit | grep -q .; then
-            python -m unittest discover -s tests/unit -v
-          else
-            echo "No Python unit tests in this workstream; Android/native tests are tracked separately."
-          fi
+        run: python -m unittest discover -s tests/unit -v
