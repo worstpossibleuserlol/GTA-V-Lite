@@ -16,7 +16,10 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import org.json.JSONObject
+import java.io.File
 import com.worstpossibleuserlol.gtavlite.compat.DeviceSnapshot
+import com.worstpossibleuserlol.gtavlite.compat.VulkanProbe
 import com.worstpossibleuserlol.gtavlite.diagnostics.ThermalBudgetSnapshot
 import com.worstpossibleuserlol.gtavlite.storage.GameFolderRepository
 import java.util.concurrent.Executors
@@ -30,6 +33,7 @@ class MainActivity : Activity() {
     private lateinit var cards: LinearLayout
     private lateinit var folderRepository: GameFolderRepository
     private lateinit var folderStatus: TextView
+    private lateinit var vulkanStatus: TextView
     private val worker = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
     @Volatile private var activeScanSignal: CancellationSignal? = null
@@ -79,6 +83,16 @@ class MainActivity : Activity() {
             setOnClickListener { refreshDeviceReport() }
         }
         page.addView(refresh, marginParams(top = 14, bottom = 12))
+
+        page.addView(sectionTitle("VULKAN INVENTORY"))
+        vulkanStatus = text(
+            "Not run. Inventory only; renderer and gameplay compatibility remain untested.",
+            13,
+            Color.rgb(190, 202, 219),
+            false
+        )
+        page.addView(vulkanStatus, marginParams(bottom = 8))
+        page.addView(actionButton("Run Vulkan device probe") { runVulkanProbe() }, marginParams(bottom = 10))
 
         page.addView(sectionTitle("PROJECT TARGETS"))
         page.addView(infoCard("Game data target", "24 GB · not packaged or measured"))
@@ -158,6 +172,43 @@ class MainActivity : Activity() {
         }
     }
 
+
+
+    private fun runVulkanProbe() {
+        vulkanStatus.text = "Querying Vulkan physical-device inventory…"
+        worker.execute {
+            val result = runCatching {
+                val raw = VulkanProbe.nativeCollect()
+                val json = JSONObject(raw)
+                val reportDirectory = File(filesDir, "diagnostics").apply { mkdirs() }
+                val reportFile = File(reportDirectory, "vulkan-inventory-${System.currentTimeMillis()}.json")
+                reportFile.writeText(raw, Charsets.UTF_8)
+
+                val status = json.optString("status", "unknown")
+                val devices = json.optJSONArray("devices")
+                val summary = if (status == "enumerated" && devices != null) {
+                    val lines = mutableListOf("Detected ${devices.length()} Vulkan device(s).")
+                    for (index in 0 until devices.length()) {
+                        val device = devices.optJSONObject(index) ?: continue
+                        val api = device.optJSONObject("api_version")
+                        val version = if (api == null) "unknown" else
+                            "${api.optInt("major") }.${api.optInt("minor") }.${api.optInt("patch") }"
+                        lines.add("${device.optString("name", "Unknown GPU")} · Vulkan $version")
+                    }
+                    lines.joinToString("\\n")
+                } else {
+                    "Vulkan probe status: $status · stage: ${json.optString("stage", "unknown")} · result: ${json.optInt("vk_result", 0)}"
+                }
+                "$summary\\nInventory only. No surface, shaders, renderer, or game was tested.\\nSaved privately: ${reportFile.name}"
+            }
+            mainHandler.post {
+                if (isFinishing || isDestroyed) return@post
+                vulkanStatus.text = result.getOrElse { error ->
+                    "Vulkan probe failed: ${error.javaClass.simpleName}. Check device driver and diagnostics."
+                }
+            }
+        }
+    }
 
     private fun actionButton(label: String, action: () -> Unit): Button =
         Button(this).apply {
