@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "profile_id": "example-renderer-requirements",
+  "status": "incomplete",
+  "minimum_api_version": {"major": 1, "minor": 0, "patch": 0},
+  "required_extensions": [],
+  "required_features": [],
+  "minimum_limits": {},
+  "required_formats": [],
+  "notes": [
+    "This is deliberately incomplete and cannot be used for a compatibility decision.",
+    "Replace with requirements documented by the exact selected renderer/runtime version.",
+    "Do not invent Vulkan requirements or infer them from another GPU."
+  ]
+}
