@@ -13,8 +13,12 @@ jobs:
   structure-and-ui:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out repository ref
         uses: actions/checkout@v4
+        with:
+          # Fetch the named branch/PR ref instead of asking Git to fetch an
+          # API-created commit SHA directly as an unadvertised raw ref.
+          ref: ${{ github.ref }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
