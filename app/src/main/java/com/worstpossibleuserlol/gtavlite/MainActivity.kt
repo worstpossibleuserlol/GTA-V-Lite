@@ -188,6 +188,8 @@ class MainActivity : Activity() {
                 val devices = json.optJSONArray("devices")
                 val summary = if (status == "enumerated" && devices != null) {
                     val lines = mutableListOf("Detected ${devices.length()} Vulkan device(s).")
+                    val pageBytes = json.optLong("system_page_size_bytes", -1L)
+                    if (pageBytes > 0L) lines.add("System memory page size: ${pageBytes} bytes")
                     for (index in 0 until devices.length()) {
                         val device = devices.optJSONObject(index) ?: continue
                         val api = device.optJSONObject("api_version")
