@@ -31,5 +31,30 @@ class AuditDirectoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit_directory(file_path)
 
+
+    def test_exact_package_target_counts_as_within_target(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "exact.bin").write_bytes(b"12345678")
+            with patch("tools.file_audit.audit_directory.PACKAGE_TARGET_BYTES", 8):
+                result = audit_directory(root)
+            self.assertEqual(result["target_status"], "within_target")
+            self.assertEqual(result["remaining_bytes"], 0)
+
+    def test_skips_symbolic_links_when_supported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "target.txt"
+            target.write_text("data", encoding="utf-8")
+            link = root / "link.txt"
+            try:
+                link.symlink_to(target)
+            except (OSError, NotImplementedError):
+                self.skipTest("symbolic links are unavailable on this runner")
+            result = audit_directory(root)
+            self.assertEqual(result["file_count"], 1)
+            self.assertTrue(any("symlink file skipped" in item["error"] for item in result["errors"]))
+
 if __name__ == "__main__":
     unittest.main()
