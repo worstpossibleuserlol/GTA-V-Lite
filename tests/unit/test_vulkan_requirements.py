@@ -11,7 +11,7 @@ class VulkanRequirementsTests(unittest.TestCase):
                 "api_version":{"major":1,"minor":2,"patch":0},
                 "extensions_status":"enumerated",
                 "device_extensions":["VK_KHR_swapchain","VK_EXT_sample"],
-                "features":{"samplerAnisotropy":True,"geometryShader":False},
+                "features":{"sampler_anisotropy":True,"geometry_shader":False},
                 "limits":{"maxImageDimension2D":8192},
                 "format_features":[{"name":"rgba8_unorm","optimal_tiling_flags":7}]
             }]
@@ -22,7 +22,7 @@ class VulkanRequirementsTests(unittest.TestCase):
             "status":"approved","profile_id":"unit-test",
             "minimum_api_version":{"major":1,"minor":1,"patch":0},
             "required_extensions":["VK_KHR_swapchain"],
-            "required_features":["samplerAnisotropy"],
+            "required_features":["sampler_anisotropy"],
             "minimum_limits":{"maxImageDimension2D":4096},
             "required_formats":[{"name":"rgba8_unorm","minimum_optimal_tiling_flags":3}]
         }
@@ -34,12 +34,12 @@ class VulkanRequirementsTests(unittest.TestCase):
     def test_detects_missing_extension_feature_and_format_bits(self):
         requirements=self.requirements()
         requirements["required_extensions"].append("VK_MISSING_extension")
-        requirements["required_features"].append("geometryShader")
+        requirements["required_features"].append("geometry_shader")
         requirements["required_formats"][0]["minimum_optimal_tiling_flags"]=15
         result=evaluate(self.report(),requirements)
         self.assertEqual(result["status"],"blocked_by_inventory")
         self.assertIn("extension:VK_MISSING_extension",result["failures"])
-        self.assertIn("feature:geometryShader",result["failures"])
+        self.assertIn("feature:geometry_shader",result["failures"])
         self.assertIn("format_flags:rgba8_unorm",result["failures"])
 
     def test_refuses_unapproved_example_requirements(self):
