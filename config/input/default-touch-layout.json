@@ -1,0 +1,20 @@
+{
+  "layout_id": "default-touch-layout",
+  "schema_version": 1,
+  "status": "proposed",
+  "coordinate_space": "normalized_0_to_1",
+  "min_button_diameter": 0.07,
+  "controls": [
+    {"id":"move","kind":"stick","x":0.16,"y":0.76,"diameter":0.22,"opacity":0.78,"mode":"on_foot"},
+    {"id":"camera","kind":"look_zone","x":0.70,"y":0.62,"diameter":0.42,"opacity":0.20,"mode":"on_foot"},
+    {"id":"jump","kind":"button","x":0.88,"y":0.70,"diameter":0.10,"opacity":0.82,"mode":"on_foot"},
+    {"id":"action","kind":"button","x":0.78,"y":0.82,"diameter":0.10,"opacity":0.82,"mode":"on_foot"},
+    {"id":"brake","kind":"button","x":0.84,"y":0.86,"diameter":0.11,"opacity":0.82,"mode":"vehicle"},
+    {"id":"accelerate","kind":"button","x":0.93,"y":0.72,"diameter":0.12,"opacity":0.82,"mode":"vehicle"}
+  ],
+  "notes": [
+    "Proposed normalized positions; no game input is connected.",
+    "The UI must support drag-to-reposition and reset-to-default.",
+    "Validate layout against safe areas and different aspect ratios."
+  ]
+}
