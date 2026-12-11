@@ -1,0 +1,75 @@
+# Android / Gradle
+.gradle/
+**/build/
+**/.cxx/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+cmake-build-*/
+out/
+obj/
+libs/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Local game data and proprietary assets — never commit these
+game-data/
+local-game-data/
+private-game-data/
+game-files/
+GTA-V/
+GTAV/
+*.rpf
+*.rpf.*
+*.awc
+*.ytd
+*.ydr
+*.ydd
+*.yft
+*.ymap
+*.ytyp
+*.dat151.rel
+*.dat54.rel
+
+# Local package/build output
+*.apk
+*.aab
+*.apks
+*.obb
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.bin
+*.pak
+
+# Secrets and signing material
+*.jks
+*.keystore
+*.pem
+*.p12
+*.key
+secrets.properties
+.env
+.env.*
+!.env.example
+
+# Logs and profiler output
+*.log
+*.trace
+*.hprof
+*.dump
+*.dmp
+diagnostics/private/
+profiling/private/
+
+# OS/editor
+.DS_Store
+Thumbs.db

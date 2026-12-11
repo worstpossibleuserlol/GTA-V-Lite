@@ -1,0 +1,23 @@
+profile_id: low-performance-proposal
+status: proposed_not_device_tested
+display:
+  target_resolution: 720p
+  dynamic_resolution: true
+  render_scale_min: 0.50
+  render_scale_max: 1.00
+graphics:
+  texture_quality: low
+  shadow_quality: low
+  reflection_quality: low
+  effects_quality: low
+  population_density: low
+  distance_scaling: low
+frame_pacing:
+  experimental_target_fps: 60
+  fallback_policy: device-tested-cap-only
+driver:
+  initial_choice: system_default
+notes:
+  - These are proposed starting values, not proven optimal settings.
+  - A higher FPS cap does not create performance capacity.
+  - Final values must be validated with frame-time and thermal captures.

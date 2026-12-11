@@ -1,0 +1,29 @@
+profile_id: infinix-note-edge-x6887
+display_name: Infinix Note Edge
+status: unverified
+device:
+  model: X6887
+  soc: MediaTek Dimensity 7100
+  gpu: Mali-G610 MC2
+  android_version: 16
+  cpu_abi_target: arm64-v8a
+  ram_gb_reported: 8
+graphics:
+  api_required: Vulkan
+  api_version: unknown
+  driver_version: unknown
+  extensions: not_measured
+  formats: not_measured
+storage:
+  package_target_gb_decimal: 24
+  free_space_at_test_time: unknown
+qualification:
+  app_install: not_tested
+  vulkan_enumeration: not_tested
+  renderer_startup: not_tested
+  gameplay: not_tested
+  sustained_performance: not_tested
+notes:
+  - Hardware target details are user-reported and still require on-device confirmation.
+  - GPU compatibility is not inferred from the Mali family name.
+  - This profile is not a certification or minimum-spec claim.

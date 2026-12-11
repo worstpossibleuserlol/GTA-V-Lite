@@ -1,0 +1,23 @@
+name: Repository checks
+
+on:
+  push:
+    branches: ["main", "**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structure-and-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate repository structure and prototype HTML
+        run: python scripts/check_repository.py
