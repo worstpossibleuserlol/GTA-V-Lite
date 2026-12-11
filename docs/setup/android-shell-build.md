@@ -6,13 +6,15 @@ This branch adds a real Android Gradle application shell.
 - JDK 17.
 - Android Gradle Plugin 9.5.0.
 - Gradle 9.6.0.
-- Kotlin Android plugin 2.4.10.
+- AGP built-in Kotlin support (AGP 9.5 default Kotlin Gradle plugin).
 - Android SDK Platform 36 (Android 16).
 - Minimum SDK 26.
 
-Versions are pinned. Android Gradle Plugin 9.5.0 requires Gradle 9.6.0 according to the official Android compatibility table. Review current official Android and Kotlin compatibility guidance before changing versions:
+AGP 9.0+ supplies Kotlin support automatically. Do not apply the separate `org.jetbrains.kotlin.android` plugin in this project. The Kotlin JVM target follows the Java `targetCompatibility` setting.
+
+Official references:
 - https://developer.android.com/build/releases/about-agp
-- https://kotlinlang.org/docs/gradle-configure-project.html
+- https://developer.android.com/build/migrate-to-built-in-kotlin
 
 ## Build
 Install JDK 17, Gradle 9.6.0, Android SDK Platform 36, and Build Tools 36.0.0, then run from this branch:
