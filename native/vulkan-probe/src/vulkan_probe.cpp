@@ -3,6 +3,7 @@
 
 #include <sstream>
 #include <string>
+#include <unistd.h>
 #include <vector>
 
 namespace {
@@ -47,6 +48,9 @@ struct FormatSpec {
 
 std::string collect_report() {
     std::ostringstream out;
+    const long page_size_bytes = sysconf(_SC_PAGESIZE);
+    const std::string page_size_json =
+        page_size_bytes > 0 ? std::to_string(page_size_bytes) : "null";
     VkApplicationInfo app_info{};
     app_info.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
     app_info.pApplicationName = "GTA V Lite Compatibility Probe";
@@ -62,7 +66,7 @@ std::string collect_report() {
     VkInstance instance = VK_NULL_HANDLE;
     const VkResult create_result = vkCreateInstance(&create_info, nullptr, &instance);
     if (create_result != VK_SUCCESS) {
-        out << "{\"schema_version\":1,\"status\":\"failed\",\"stage\":\"vkCreateInstance\","
+        out << "{\"schema_version\":1,\"system_page_size_bytes\":" << page_size_json << ",\"status\":\"failed\",\"stage\":\"vkCreateInstance\","
             << "\"vk_result\":" << static_cast<int>(create_result)
             << ",\"note\":\"Vulkan instance creation failed; this does not identify the root cause.\"}";
         return out.str();
@@ -72,7 +76,7 @@ std::string collect_report() {
     VkResult result = vkEnumeratePhysicalDevices(instance, &device_count, nullptr);
     if (result != VK_SUCCESS || device_count == 0) {
         vkDestroyInstance(instance, nullptr);
-        out << "{\"schema_version\":1,\"status\":\"failed\",\"stage\":\"vkEnumeratePhysicalDevices\","
+        out << "{\"schema_version\":1,\"system_page_size_bytes\":" << page_size_json << ",\"status\":\"failed\",\"stage\":\"vkEnumeratePhysicalDevices\","
             << "\"vk_result\":" << static_cast<int>(result) << ",\"physical_device_count\":" << device_count << "}";
         return out.str();
     }
@@ -81,7 +85,7 @@ std::string collect_report() {
     result = vkEnumeratePhysicalDevices(instance, &device_count, devices.data());
     if (result != VK_SUCCESS) {
         vkDestroyInstance(instance, nullptr);
-        out << "{\"schema_version\":1,\"status\":\"failed\",\"stage\":\"read_physical_devices\","
+        out << "{\"schema_version\":1,\"system_page_size_bytes\":" << page_size_json << ",\"status\":\"failed\",\"stage\":\"read_physical_devices\","
             << "\"vk_result\":" << static_cast<int>(result) << "}";
         return out.str();
     }
@@ -95,7 +99,7 @@ std::string collect_report() {
         {VK_FORMAT_ASTC_4x4_UNORM_BLOCK, "astc_4x4"}
     };
 
-    out << "{\"schema_version\":1,\"status\":\"enumerated\",\"physical_device_count\":" << device_count
+    out << "{\"schema_version\":1,\"system_page_size_bytes\":" << page_size_json << ",\"status\":\"enumerated\",\"physical_device_count\":" << device_count
         << ",\"devices\":[";
     for (uint32_t index = 0; index < device_count; ++index) {
         if (index) out << ",";
