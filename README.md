@@ -14,7 +14,7 @@ The first hardware target is the Infinix Note Edge.
 | CPU ABI | ARM64 / arm64-v8a | Target requirement; runtime not tested |
 | RAM | 8 GB | Reported; runtime memory use unknown |
 | Graphics API | Vulkan-capable system driver | Vulkan version/features not measured |
-| Game-data target | 24 GB decimal package target | Not packaged or measured |
+| Game-data target | 6 GB experimental target | Not packaged or measured |
 | Performance goal | 60 FPS experimental | Not measured; not promised |
 | Gameplay scope | Story Mode first | Not implemented |
 
@@ -44,7 +44,7 @@ A future test setup will need:
 - Native Android launcher and diagnostics UI.
 - Vulkan capability detection before renderer tuning.
 - Story Mode is the initial gameplay scope.
-- 24 GB is the strict game-data package target, not a measured result.
+- 6 GB is the experimental game-data target, not a measured result or promise.
 - Low graphics and dynamic resolution are optimization goals.
 - 60 FPS is experimental and must be measured on the actual device.
 - No game files, executables, archives, copyrighted audio, or proprietary assets are stored here.
@@ -56,18 +56,18 @@ A future test setup will need:
 | Repository structure and documentation | Bootstrap in progress |
 | Device compatibility profile | Documented; unverified |
 | Runtime foundation selection | Research only |
-| Android launcher UI | Browser prototype only |
+| Android launcher UI | Responsive browser prototype only |
 | Native Android app | Not started |
 | Vulkan device probe | Not implemented |
 | Game-data importer | Specification only |
-| 24 GB package | Target only; no package exists |
+| 6 GB package | Target only; no package exists |
 | Story Mode | Not implemented |
 | GTA Online | Out of scope for initial qualification |
 | APK / performance tests | None |
 
 ## UI prototype
 
-A clickable, responsive launcher concept is in ui/prototype/. It demonstrates navigation and proposed screens only. It does not access Android hardware, import game files, launch a game, or read real FPS/temperature data.
+A responsive browser-only launcher concept is in ui/prototype/. It demonstrates navigation and proposed screens only. It does not access Android hardware, import game files, launch a game, or read real FPS/temperature data. Its cityscape is original project artwork, not a Rockstar in-game screenshot.
 
 Run it from a computer with Python 3:
 1. Open a terminal in ui/prototype.
@@ -82,19 +82,19 @@ Run it from a computer with Python 3:
 - config/ — device targets and proposed graphics profiles.
 - docs/compatibility/ — device, OS, Vulkan, and game-version qualification.
 - docs/architecture/ — module boundaries and runtime architecture.
-- docs/storage/ — local import, integrity checks, and the 24 GB target.
+- docs/storage/ — local import, integrity checks, and the 6 GB target.
 - docs/ui/ — screens and interaction requirements.
 - docs/testing/ — repeatable test plans and acceptance criteria.
 - native/ — planned ARM64 platform, renderer, input, audio, and engine adapter.
 - scripts/ and tools/ — repository checks and future diagnostic utilities.
 - tests/ — unit, integration, and physical-device test plans.
 - third_party/ — dependency inventory and required notices.
-- ui/prototype/ — browser-only UI concept.
+- ui/prototype/ — browser-only UI concept and original illustration.
 - workstreams/ — branch-specific scopes and acceptance criteria.
 
 ## Workstream branches
 
-Focused branches cover compatibility, requirements, Android runtime, Mali/Vulkan, renderer evaluation, storage import, 24 GB packaging, launcher UI, touch controls, controller input, graphics profiles, audio, performance, diagnostics, CI, security/licensing, multiplayer research, and documentation. Numeric suffixes are workstream IDs only.
+Focused branches cover compatibility, requirements, Android runtime, Mali/Vulkan, renderer evaluation, storage import, 6 GB packaging, launcher UI, touch controls, controller input, graphics profiles, audio, performance, diagnostics, CI, security/licensing, multiplayer research, and documentation. Numeric suffixes are workstream IDs only.
 
 Use main for the integrated baseline. Merge work only after its acceptance checks pass.
 
