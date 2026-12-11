@@ -1,12 +1,15 @@
 # Changelog
 
 ## Unreleased
-- Expanded compatibility-first project foundation.
-- Added read-only local package audit tool with optional SHA-256 duplicate detection.
+- Expanded compatibility-first Android port infrastructure.
+- Added read-only local package folder audit and optional duplicate hashing.
+- Added SHA-256 manifest generation and verification.
 - Added privacy-conscious ADB device report collector.
-- Added frame-time CSV analyzer with percentiles and slow-frame counts.
-- Added Android JNI / NDK Vulkan inventory probe source (not yet built).
-- Added Android lifecycle, threading, error catalog, package staging, crash triage, and test-matrix documents.
-- Added test coverage and expanded CI to compile Python, validate repository structure, and run unit tests.
+- Added Android NDK/JNI Vulkan physical-device inventory source.
+- Added frame-time analysis and report comparison tools.
+- Added graphics profile validator and proposed Low profile JSON.
+- Added key-based diagnostic JSON redaction.
+- Added additional device, storage, lifecycle, threading, security, testing, and performance documentation.
+- Expanded CI to compile Python, validate repository structure/UI, and run unit tests.
 
-No game runtime, game-data package, or APK is included.
+No GTA V game runtime, game-data package, or APK is included.

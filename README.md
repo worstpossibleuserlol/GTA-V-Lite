@@ -1,6 +1,6 @@
 # GTA V Lite — Android Port Research & Development
 
-> Compatibility first. This repository is the engineering foundation for investigating a GTA V Android ARM64 port. It is not a completed port, APK, emulator, or playable build.
+> Compatibility first. This is the engineering foundation for investigating an Android ARM64 port. It is not a completed port, APK, emulator, or playable build.
 
 ## Target compatibility
 
@@ -20,48 +20,71 @@ A target is not a support claim. Read the [compatibility overview](docs/compatib
 
 ## Useful developer tools
 
-These are real local utilities added to the repository:
+### Local package audit
+`python -m tools.file_audit.audit_directory /path/to/folder --output audit.json`
 
-### 1. Package and folder auditor
-`python -m tools.file_audit.audit_directory /path/to/local/folder --output audit.json`
+Reports exact bytes, decimal GB, extension totals, largest files, and remaining space against 24,000,000,000 bytes. Add `--hashes` for exact duplicate candidates. Read-only scan. Reports may contain private file paths; do not commit them.
 
-Reports exact bytes, decimal GB, extensions, largest files, and remaining space against the 24,000,000,000-byte target. Add `--hashes` to find exact duplicate files. The scan is read-only; reports can reveal private paths and should not be committed.
+### Package integrity manifest
+`python -m tools.package.manifest create /path/to/folder --output local-manifest.json`
 
-### 2. Android ADB device report
+`python -m tools.package.manifest verify /path/to/folder local-manifest.json`
+
+Creates and verifies local SHA-256 file manifests. Use only for local integrity checking; manifests expose relative filenames and hashes, so do not publish proprietary inventories.
+
+### Android device report
 `python tools/compatibility/collect_adb_report.py --output device-report.json`
 
-Collects basic device properties and ABI values. Does not save the ADB serial or query Android ID/IMEI. Vulkan and game-runtime status remain explicitly untested.
+Collects basic Android properties and ABI through read-only ADB queries. Does not save the ADB serial or query Android ID/IMEI. Vulkan/game status remain untested.
 
-### 3. Frame-time analyzer
-`python tools/performance/analyze_frame_times.py capture.csv --output performance.json`
+### Vulkan inventory probe
+Source: `native/vulkan-probe/`. Designed to enumerate physical-device properties, driver/API values, core features, memory heaps, queue families, selected format capabilities, limits, and extensions. JNI/CMake source is included but **has not been built or run**. It does not test presentation, shaders, renderer startup, or gameplay.
 
-Calculates frame-time percentiles, derived FPS, slow-frame counts, and optional memory/temperature summaries. Use real captured samples; the example CSV is synthetic.
+### Frame-time analysis
+`python tools/performance/analyze_frame_times.py capture.csv --output report.json`
 
-### 4. Native Vulkan inventory probe
-Source: `native/vulkan-probe/`. It is designed to enumerate Vulkan physical devices, core properties, limits, features, memory heaps, queue families, and device extensions. Android JNI integration is supplied. It has **not been built or run** because the Android Gradle module is not scaffolded.
+Calculates mean/median/P90/P95/P99/max frame times, slow-frame counts, and optional memory/temperature summaries.
+
+### Frame-time comparison
+`python tools.performance.compare_reports before.json after.json`
+
+Compares analyzer reports. Only meaningful when test scenes, device, driver, runtime, and settings match.
+
+### Graphics-profile validation
+`python tools.config.validate_graphics_profile config/profiles/low.json`
+
+Checks the proposed JSON profile structure. A valid config does not mean the renderer or device supports every option.
+
+### Diagnostic redaction
+`python tools.diagnostics.redact_json_report raw-report.json --output redacted-report.json`
+
+Redacts sensitive JSON fields by key. It is not a guarantee that arbitrary free-text paths or personal data are removed; review manually before sharing.
 
 ## Project direction
 
 - Android-first, ARM64-first.
-- Compatibility qualification before game/runtime feature work.
+- Compatibility qualification before runtime feature work.
 - Native Android launcher and diagnostics UI.
 - Vulkan capability detection before renderer tuning.
-- Story Mode is the initial gameplay scope.
+- Story Mode is the first gameplay target.
 - 24 GB is the strict game-data package target, not a measured result.
 - Low graphics and dynamic resolution are optimization goals.
 - 60 FPS is experimental and must be measured on the actual device.
-- No GTA V game files, executables, archives, or proprietary assets are stored here.
+- No GTA V game files, executables, archives, copyrighted audio, or proprietary assets are stored here.
 
 ## Current engineering status
 
 | Area | Status |
 |---|---|
 | Compatibility and architecture documentation | Added |
-| ADB property collector | Code added; tests in CI |
-| Local 24 GB package auditor | Code added; tests in CI |
-| Frame-time analyzer | Code added; tests in CI |
-| Vulkan probe | Native source added; not built |
-| Android launcher | Browser prototype only |
+| ADB property collector | Code added; unit tests |
+| Read-only package auditor | Code added; unit tests |
+| SHA-256 manifest utility | Code added; unit tests |
+| Frame-time analyzer/comparison | Code added; unit tests |
+| Graphics profile validator | Code added; unit tests |
+| JSON diagnostic redactor | Code added; unit tests |
+| Native Vulkan inventory probe | Source added; not built |
+| Launcher UI | Browser prototype only |
 | Native Android Gradle app | Not scaffolded |
 | Runtime foundation | Research only |
 | Game-data importer | Specification only |
@@ -71,25 +94,25 @@ Source: `native/vulkan-probe/`. It is designed to enumerate Vulkan physical devi
 
 ## UI prototype
 
-A responsive browser-only launcher concept is in `ui/prototype/`. It demonstrates navigation and proposed screens only. It does not access Android hardware, import game files, launch a game, or display real FPS/temperature data.
+A responsive browser-only launcher concept is in `ui/prototype/`. It does not access Android hardware, import game files, launch a game, or display real FPS/temperature data.
 
-Run it from a computer with Python 3:
-1. Open a terminal in `ui/prototype`.
-2. Run `python -m http.server 8000`.
-3. Open `http://localhost:8000`.
+Run from `ui/prototype`:
+`python -m http.server 8000`
 
-## Architecture and documentation
+Open `http://localhost:8000`.
 
-- `docs/compatibility/` — target device, Vulkan, runtime requirements, verification matrix.
-- `docs/architecture/` — runtime boundary, Android lifecycle, threading, error catalog.
-- `docs/storage/` — import flow, 24 GB package target, package and install-space audits.
-- `docs/performance/` — benchmark protocol and CSV format.
-- `docs/testing/` — test matrix, crash triage, acceptance evidence.
-- `docs/security/` — dependency and diagnostic-sharing rules.
-- `native/vulkan-probe/` — native Vulkan inventory source.
-- `tools/` — local folder, ADB, and performance utilities.
+## Repository layout
+
+- `.github/` — issue templates, Dependabot, CI.
+- `android/` — planned Android launcher and JNI bridge.
+- `assets/` — project-owned UI assets only.
+- `config/` — device target and proposed graphics profiles.
+- `docs/` — compatibility, architecture, storage, performance, testing, security, release.
+- `native/vulkan-probe/` — Android NDK Vulkan inventory source.
+- `scripts/` — repository validation.
+- `tools/` — package audit, manifest, ADB report, graphics config, performance, diagnostics.
 - `tests/` — automated Python unit tests.
-- `workstreams/` — branch-specific scope and acceptance criteria.
+- `workstreams/` — focused development branches.
 
 ## Workstream branches
 
@@ -97,7 +120,7 @@ Eighteen focused branches cover compatibility, requirements, Android runtime, Ma
 
 ## Legal and repository safety
 
-This repository is currently public. Do not commit GTA V data, RPF archives, executables, extracted libraries, game audio/textures, credentials, signing keys, or private diagnostic dumps. A private repository would not itself grant copyright permissions. See [content handling](docs/legal/content-handling.md).
+This repository is public. Do not commit GTA V data, RPF archives, executables, extracted libraries, game audio/textures, credentials, signing keys, or private diagnostic reports. A private repository would not itself grant copyright permissions. See [content handling](docs/legal/content-handling.md).
 
 ## Contribution rule
 

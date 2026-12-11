@@ -1,0 +1,33 @@
+{
+  "profile_id": "low-performance-proposal",
+  "status": "proposed",
+  "display": {
+    "target_width": 1280,
+    "target_height": 720,
+    "dynamic_resolution": true,
+    "render_scale_min": 0.5,
+    "render_scale_max": 1.0
+  },
+  "graphics": {
+    "texture_quality": "low",
+    "shadow_quality": "very_low",
+    "reflection_quality": "very_low",
+    "effects_quality": "low",
+    "population_density": "low",
+    "distance_scaling": "low"
+  },
+  "frame_pacing": {
+    "target_fps": 30,
+    "experimental_ceiling_fps": 60,
+    "fallback_policy": "last_device_verified_cap"
+  },
+  "driver": {
+    "initial_choice": "system_default",
+    "force_alternative_driver": false
+  },
+  "notes": [
+    "Proposed configuration; not validated on Mali-G610 MC2.",
+    "60 FPS is an experimental ceiling, not a guaranteed target.",
+    "Only expose settings supported by the selected runtime."
+  ]
+}

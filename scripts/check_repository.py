@@ -15,8 +15,13 @@ REQUIRED_FILES = (
     "docs/architecture/android-lifecycle.md", "docs/ui/screen-spec.md",
     "native/vulkan-probe/CMakeLists.txt", "native/vulkan-probe/src/vulkan_probe.cpp",
     "tools/file_audit/audit_directory.py", "tools/compatibility/collect_adb_report.py",
-    "tools/performance/analyze_frame_times.py", "tests/unit/test_audit_directory.py",
-    "tests/unit/test_adb_report.py", "tests/unit/test_frame_time_analysis.py",
+    "tools/package/manifest.py", "tools/config/validate_graphics_profile.py",
+    "tools/performance/analyze_frame_times.py", "tools/performance/compare_reports.py",
+    "tools/diagnostics/redact_json_report.py",
+    "tests/unit/test_audit_directory.py", "tests/unit/test_adb_report.py",
+    "tests/unit/test_frame_time_analysis.py", "tests/unit/test_manifest.py",
+    "tests/unit/test_graphics_profile.py", "tests/unit/test_redaction.py",
+    "tests/unit/test_compare_reports.py",
     "ui/prototype/index.html", "ui/prototype/styles.css", "ui/prototype/app.js",
 )
 

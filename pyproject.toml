@@ -1,0 +1,16 @@
+[project]
+name = "gta-v-lite-engineering-tools"
+version = "0.1.0"
+description = "Local engineering and compatibility tools for an experimental Android port research project"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.unittest]
+start-directory = "tests/unit"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
