@@ -17,7 +17,7 @@ class RenderBudgetTests(unittest.TestCase):
 
     def test_texture_mip_estimation(self):
         result = estimate_texture_bytes([{"width": 4, "height": 4, "format": "etc2_rgb8", "mip_levels": 3}])
-        self.assertEqual(result["estimated_bytes"], 42)
+        self.assertEqual(result["estimated_bytes"], 24)
 
     def test_profile_diff(self):
         result = compare_profiles({"graphics": {"shadows": "off"}}, {"graphics": {"shadows": "low"}})

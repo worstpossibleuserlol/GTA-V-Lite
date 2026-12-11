@@ -1,4 +1,5 @@
 from __future__ import annotations
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path

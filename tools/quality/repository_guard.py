@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import tomllib
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlparse
@@ -98,9 +97,9 @@ def scan_secret_patterns(root: Path) -> dict[str, Any]:
     for path in root.rglob("*"):
         if any(part in {".git", ".venv", "build", "dist"} for part in path.parts):
             continue
-        if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES or path.stat().st_size > 5_000_000:
-            continue
         try:
+            if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES or path.stat().st_size > 5_000_000:
+                continue
             content = path.read_text(encoding="utf-8")
         except (OSError, UnicodeError):
             continue
@@ -136,17 +135,26 @@ def evaluate_release_checklist(evidence: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _declared_pyproject_dependencies(path: Path) -> list[str]:
+    """Read direct dependency strings without requiring tomllib (Python 3.10 support)."""
+    source = path.read_text(encoding="utf-8")
+    project = re.search(r"(?ms)^\[project\]\s*(.*?)(?=^\[|\Z)", source)
+    if not project:
+        return []
+    match = re.search(r"(?ms)^\s*dependencies\s*=\s*\[(.*?)\]", project.group(1))
+    if not match:
+        return []
+    return re.findall(r"""["']([^"']+)["']""", match.group(1))
+
+
 def inventory_declared_dependencies(pyproject_path: Path, gradle_paths: list[Path]) -> dict[str, Any]:
     """Create a small SBOM-like inventory of declarations, not resolved/transitive packages."""
     dependencies: list[dict[str, str]] = []
     if pyproject_path.exists():
-        with pyproject_path.open("rb") as stream:
-            project = tomllib.load(stream).get("project", {})
-        for item in project.get("dependencies", []):
-            if isinstance(item, str):
-                match = re.match(r"([A-Za-z0-9_.-]+)\s*(.*)", item)
-                if match:
-                    dependencies.append({"ecosystem": "pypi", "name": match.group(1), "declared_constraint": match.group(2).strip()})
+        for item in _declared_pyproject_dependencies(pyproject_path):
+            match = re.match(r"([A-Za-z0-9_.-]+)\s*(.*)", item)
+            if match:
+                dependencies.append({"ecosystem": "pypi", "name": match.group(1), "declared_constraint": match.group(2).strip()})
     coordinate = re.compile(r"""(?:implementation|api|runtimeOnly|compileOnly|testImplementation)\(\s*["']([^:"']+):([^:"']+):([^"']+)["']\s*\)""")
     plugin = re.compile(r"""id\(\s*["']([^"']+)["']\s*\)\s*version\s*["']([^"']+)["']""")
     for gradle in gradle_paths:
@@ -182,7 +190,7 @@ def main() -> int:
         elif args.command == "secrets": result = scan_secret_patterns(args.root)
         elif args.command == "release-gate": result = evaluate_release_checklist(json.loads(args.evidence.read_text(encoding="utf-8")))
         else: result = inventory_declared_dependencies(args.pyproject, args.gradle)
-    except (OSError, ValueError, KeyError, tomllib.TOMLDecodeError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
         parser.exit(2, f"error: {exc}\n")
     print(json.dumps(result, indent=2))
     return 1 if result.get("status") in {"broken_links_found", "review_required", "blocked"} else 0
