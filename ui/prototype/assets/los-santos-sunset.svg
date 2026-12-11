@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Original coastal city at sunset</title>
+  <desc id="desc">A layered illustrated coastal metropolis with a sunset, palm trees, distant skyline, freeway and ocean.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#463b65"/>
+      <stop offset=".48" stop-color="#d9785b"/>
+      <stop offset=".77" stop-color="#f1b36b"/>
+      <stop offset="1" stop-color="#33404a"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#68727a"/>
+      <stop offset="1" stop-color="#17232b"/>
+    </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#434342"/>
+      <stop offset="1" stop-color="#101416"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="#101416" stop-opacity="0"/>
+      <stop offset="1" stop-color="#101416" stop-opacity=".72"/>
+    </linearGradient>
+    <pattern id="windows" width="18" height="22" patternUnits="userSpaceOnUse">
+      <rect x="4" y="5" width="6" height="9" fill="#ffc68a" opacity=".38"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="600" cy="330" r="90" fill="#ffd69b" opacity=".82"/>
+  <circle cx="600" cy="330" r="132" fill="#ffc78b" opacity=".12"/>
+  <path d="M0 385 115 333 206 364 326 304 440 357 545 286 667 350 785 286 900 354 1024 302 1200 352V492H0Z" fill="#555260" opacity=".7"/>
+  <path d="M0 427 130 375 255 411 360 350 490 409 610 365 760 416 900 366 1030 410 1200 360V520H0Z" fill="#363c49"/>
+  <rect x="0" y="420" width="1200" height="255" fill="url(#water)"/>
+  <path d="M0 450 Q180 430 340 453T690 454T1200 437" fill="none" stroke="#ffd098" stroke-width="3" opacity=".28"/>
+  <path d="M0 470 Q180 450 350 476T720 475T1200 455" fill="none" stroke="#d98d70" stroke-width="2" opacity=".3"/>
+  <g fill="#202a33">
+    <path d="M300 418V294h40v-28h32v152Z"/><path d="M368 418V252h56v166Z"/>
+    <path d="M435 418V316h28v-44h48v146Z"/><path d="M507 418V228h36v-28h54v218Z"/>
+    <path d="M585 418V278h28v-68h55v208Z"/><path d="M660 418V248h68v170Z"/>
+    <path d="M736 418V192h38v-26h70v252Z"/><path d="M822 418V271h44v-35h43v182Z"/>
+    <path d="M917 418V224h38v-22h64v216Z"/><path d="M1022 418V287h43v-30h51v161Z"/>
+    <path d="M1123 418V322h30v-34h47v130Z"/>
+  </g>
+  <g fill="url(#windows)" opacity=".9">
+    <path d="M300 418V294h40v-28h32v152Z"/><path d="M368 418V252h56v166Z"/>
+    <path d="M435 418V316h28v-44h48v146Z"/><path d="M507 418V228h36v-28h54v218Z"/>
+    <path d="M585 418V278h28v-68h55v208Z"/><path d="M660 418V248h68v170Z"/>
+    <path d="M736 418V192h38v-26h70v252Z"/><path d="M822 418V271h44v-35h43v182Z"/>
+    <path d="M917 418V224h38v-22h64v216Z"/><path d="M1022 418V287h43v-30h51v161Z"/>
+    <path d="M1123 418V322h30v-34h47v130Z"/>
+  </g>
+  <g fill="#1a252b">
+    <path d="M0 430h270v75H0Z"/><path d="M72 408h9v-54h7v54h18v97H61v-97Z"/>
+    <path d="M154 422h8v-34h8v34h18v83h-49v-83Z"/><path d="M214 430h7v-48h9v48h17v75h-47v-75Z"/>
+  </g>
+  <path d="M0 512 Q245 478 410 520T760 513T1200 500V675H0Z" fill="#182127"/>
+  <path d="M0 555 Q230 515 460 551T900 546T1200 530" fill="none" stroke="#f4b67d" stroke-width="3" opacity=".24"/>
+  <path d="M1200 505 Q1010 477 876 500 Q760 519 680 675H1200Z" fill="url(#road)"/>
+  <path d="M1200 525 Q1018 504 886 529 Q792 550 730 675" fill="none" stroke="#e6c18f" stroke-width="5" opacity=".6"/>
+  <path d="M1200 620 Q1030 586 908 613 Q834 629 800 675" fill="none" stroke="#d5d0b4" stroke-width="3" stroke-dasharray="32 28" opacity=".5"/>
+  <g fill="#0d1519">
+    <path d="M107 675q10-94 20-161q-9-47-45-81q46 19 64 65q7-58 39-84q-25 48-20 90q26-37 73-42q-43 22-68 63q19 41 22 150Z"/>
+    <path d="M1050 675q-4-120-11-200q-33-47-85-55q56 3 89 35q-4-69 38-110q-28 54-13 114q32-46 85-53q-50 24-77 68q20 59 15 201Z"/>
+  </g>
+  <g transform="translate(810 581)">
+    <path d="M0 36 23 9q8-8 25-8h85q15 0 25 11l24 24 18 5v20H-12V45Z" fill="#101719"/>
+    <path d="m37 11 18-1h73l19 19H22Z" fill="#8c9ba0" opacity=".52"/>
+    <path d="M-2 42h199v13H-2Z" fill="#080d10"/>
+    <circle cx="35" cy="58" r="13" fill="#090d0f" stroke="#657176" stroke-width="4"/>
+    <circle cx="158" cy="58" r="13" fill="#090d0f" stroke="#657176" stroke-width="4"/>
+    <path d="M185 36h12v6h-12Z" fill="#e5a16d"/>
+  </g>
+  <rect width="1200" height="675" fill="url(#fade)"/>
+</svg>
