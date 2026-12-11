@@ -313,13 +313,35 @@ class MainActivity : Activity() {
                 if (isFinishing || isDestroyed) return@post
                 activeScanSignal = null
                 result.onSuccess { summary ->
-                    val state = if (summary.truncated) "Scan limit reached; result is partial." else "Metadata scan complete."
-                    val size = String.format(java.util.Locale.ROOT, "%.3f GB", summary.decimalGigabytes)
+                    val targetBytes = 24_000_000_000L
+                    val knownBytes = summary.totalBytes
+                    val formatGb: (Long) -> String = { bytes ->
+                        String.format(java.util.Locale.ROOT, "%.3f GB", bytes.toDouble() / 1_000_000_000.0)
+                    }
+                    val targetProgress = knownBytes.toDouble() * 100.0 / targetBytes.toDouble()
+                    val scanIncomplete = summary.truncated ||
+                        summary.unknownSizeCount > 0 ||
+                        summary.errors.isNotEmpty()
+                    val targetState = when {
+                        knownBytes > targetBytes ->
+                            "OVER 24 GB TARGET by ${formatGb(knownBytes - targetBytes)} (known files alone)."
+                        scanIncomplete ->
+                            "NOT CONFIRMED: scan is partial; additional or unknown-size files may change the total."
+                        knownBytes == targetBytes ->
+                            "EXACTLY AT 24 GB by scanned file metadata."
+                        else ->
+                            "WITHIN 24 GB TARGET by scanned metadata; ${formatGb(targetBytes - knownBytes)} remains."
+                    }
+                    val size = formatGb(knownBytes)
                     folderStatus.text = buildString {
-                        append(state)
+                        append(if (scanIncomplete) "Scan incomplete or contains warnings." else "Metadata scan complete.")
                         append("\nFiles: ${summary.fileCount} · Folders: ${summary.directoryCount}")
                         append("\nKnown size: $size")
+                        append("\n24 GB package-budget usage: ${String.format(java.util.Locale.ROOT, "%.1f%%", targetProgress)}")
+                        append("\n$targetState")
+                        append("\nSize is not proof that required game files are complete or compatible.")
                         if (summary.unknownSizeCount > 0) append("\nUnknown file sizes: ${summary.unknownSizeCount}")
+                        if (summary.truncated) append("\nThe scan reached its safety limit.")
                         if (summary.errors.isNotEmpty()) append("\nWarnings: ${summary.errors.size}")
                     }
                 }.onFailure { error ->
