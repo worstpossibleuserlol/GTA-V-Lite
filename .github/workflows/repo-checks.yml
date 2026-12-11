@@ -13,12 +13,13 @@ jobs:
   structure-and-ui:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository ref
-        uses: actions/checkout@v4
-        with:
-          # Fetch the named branch/PR ref instead of asking Git to fetch an
-          # API-created commit SHA directly as an unadvertised raw ref.
-          ref: ${{ github.ref }}
+      - name: Check out repository (SHA-256 object format)
+        shell: bash
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git checkout --detach FETCH_HEAD
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
