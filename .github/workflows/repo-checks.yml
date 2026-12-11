@@ -24,5 +24,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate repository structure and prototype HTML
+      - name: Compile Python sources
+        run: python -m compileall -q scripts tools tests
+      - name: Run repository checks
         run: python scripts/check_repository.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests/unit -v
