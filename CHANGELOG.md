@@ -6,6 +6,7 @@
 - Added SHA-256 manifest generation and verification.
 - Added privacy-conscious ADB device report collector.
 - Added Android NDK/JNI Vulkan physical-device inventory source.
+- Added renderer-requirement evaluator to compare Vulkan inventory against an approved, version-specific feature profile.
 - Added frame-time analysis and report comparison tools.
 - Added graphics profile validator and proposed Low profile JSON.
 - Added key-based diagnostic JSON redaction.

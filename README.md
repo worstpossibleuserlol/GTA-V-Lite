@@ -40,6 +40,11 @@ Collects basic Android properties and ABI through read-only ADB queries. Does no
 ### Vulkan inventory probe
 Source: `native/vulkan-probe/`. Designed to enumerate physical-device properties, driver/API values, core features, memory heaps, queue families, selected format capabilities, limits, and extensions. JNI/CMake source is included but **has not been built or run**. It does not test presentation, shaders, renderer startup, or gameplay.
 
+### Vulkan requirement evaluator
+`python tools/compatibility/evaluate_vulkan_requirements.py vulkan-report.json renderer-requirements.json --output preflight.json`
+
+Compares a native Vulkan inventory with a requirement file from the exact renderer/runtime. The checked-in example is intentionally incomplete and the tool refuses it. A pass means inventory requirements only; it does not prove renderer startup or game compatibility.
+
 ### Frame-time analysis
 `python tools/performance/analyze_frame_times.py capture.csv --output report.json`
 
