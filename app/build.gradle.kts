@@ -6,12 +6,24 @@ android {
     namespace = "com.worstpossibleuserlol.gtavlite"
     compileSdk = 36
 
+    ndkVersion = "30.0.16248370"
+
     defaultConfig {
         applicationId = "com.worstpossibleuserlol.gtavlite"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0-dev"
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     compileOptions {
