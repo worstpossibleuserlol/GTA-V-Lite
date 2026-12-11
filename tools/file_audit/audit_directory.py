@@ -25,7 +25,16 @@ def audit_directory(root: Path, include_hashes: bool = False, top: int = 20) -> 
     largest: list[tuple[int, str]] = []
     hash_paths: dict[str, list[str]] = {}
     errors: list[dict[str, str]] = []
-    for current, dirs, files in os.walk(root, topdown=True, followlinks=False):
+
+    def record_walk_error(exc: OSError) -> None:
+        raw_path = getattr(exc, "filename", None) or str(root)
+        try:
+            relative = Path(raw_path).relative_to(root).as_posix()
+        except ValueError:
+            relative = "[root]"
+        errors.append({"path": relative, "error": str(exc)})
+
+    for current, dirs, files in os.walk(root, topdown=True, followlinks=False, onerror=record_walk_error):
         current_path = Path(current)
         safe_dirs = []
         for name in dirs:
