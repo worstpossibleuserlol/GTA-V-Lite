@@ -1,9 +1,14 @@
 package com.worstpossibleuserlol.gtavlite
 
 import android.app.Activity
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
+import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +17,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.worstpossibleuserlol.gtavlite.compat.DeviceSnapshot
+import com.worstpossibleuserlol.gtavlite.storage.GameFolderRepository
+import java.util.concurrent.Executors
 
 /**
  * Native compatibility-first launcher shell.
@@ -20,11 +27,21 @@ import com.worstpossibleuserlol.gtavlite.compat.DeviceSnapshot
  */
 class MainActivity : Activity() {
     private lateinit var cards: LinearLayout
+    private lateinit var folderRepository: GameFolderRepository
+    private lateinit var folderStatus: TextView
+    private val worker = Executors.newSingleThreadExecutor()
+    private val mainHandler = Handler(Looper.getMainLooper())
+    @Volatile private var activeScanSignal: CancellationSignal? = null
+
+    companion object {
+        private const val REQUEST_PICK_GAME_FOLDER = 4101
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.statusBarColor = Color.rgb(13, 17, 27)
         window.navigationBarColor = Color.rgb(13, 17, 27)
+        folderRepository = GameFolderRepository(this)
 
         val scroll = ScrollView(this).apply {
             setBackgroundColor(Color.rgb(13, 17, 27))
@@ -68,6 +85,31 @@ class MainActivity : Activity() {
         page.addView(infoCard("Frame-rate goal", "60 FPS experimental · not measured"))
         page.addView(infoCard("Gameplay scope", "Story Mode first · runtime not integrated"))
 
+        page.addView(sectionTitle("LOCAL GAME DATA"))
+        folderStatus = text(
+            if (folderRepository.selectedFolder() != null)
+                "A local folder permission is saved. Scan only reads file metadata."
+            else
+                "No local folder selected.",
+            13,
+            Color.rgb(190, 202, 219),
+            false
+        )
+        page.addView(folderStatus, marginParams(bottom = 8))
+        page.addView(actionButton("Select local folder") { chooseGameFolder() }, marginParams(bottom = 8))
+        page.addView(actionButton("Scan folder metadata") { scanSelectedFolder() }, marginParams(bottom = 8))
+        page.addView(actionButton("Cancel scan") { activeScanSignal?.cancel() }, marginParams(bottom = 8))
+        page.addView(actionButton("Forget folder access") {
+            folderRepository.forgetFolder()
+            folderStatus.text = "Saved folder permission removed."
+        }, marginParams(bottom = 10))
+        page.addView(text(
+            "Read-only metadata scan. It does not open, copy, modify, upload, or execute game files.",
+            11,
+            Color.rgb(154, 168, 188),
+            false
+        ))
+
         page.addView(sectionTitle("RUNTIME STATUS"))
         page.addView(infoCard("Game runtime", "Not selected / not integrated"))
         page.addView(infoCard("Vulkan renderer", "Not tested by this launcher"))
@@ -105,6 +147,84 @@ class MainActivity : Activity() {
         } catch (error: Exception) {
             cards.addView(infoCard("Device report", "Failed: ${error.javaClass.simpleName}"))
         }
+    }
+
+
+    private fun actionButton(label: String, action: () -> Unit): Button =
+        Button(this).apply {
+            text = label
+            isAllCaps = false
+            setOnClickListener { action() }
+        }
+
+    private fun chooseGameFolder() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
+            addFlags(
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                    Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+            )
+        }
+        @Suppress("DEPRECATION")
+        startActivityForResult(intent, REQUEST_PICK_GAME_FOLDER)
+    }
+
+    @Deprecated("Uses the platform document-tree picker for broad Android compatibility.")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_PICK_GAME_FOLDER || resultCode != RESULT_OK) return
+        val uri: Uri = data?.data ?: run {
+            folderStatus.text = "No folder was returned by Android."
+            return
+        }
+        try {
+            val grantedFlags = data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION
+            if (grantedFlags == 0) {
+                folderStatus.text = "Android did not grant read access to that folder."
+                return
+            }
+            folderRepository.rememberReadOnlyFolder(uri)
+            folderStatus.text = "Folder access saved. Tap Scan folder metadata to inspect it."
+        } catch (error: Exception) {
+            folderStatus.text = "Could not save folder permission: ${error.javaClass.simpleName}"
+        }
+    }
+
+    private fun scanSelectedFolder() {
+        val uri = folderRepository.selectedFolder()
+        if (uri == null) {
+            folderStatus.text = "Select a local folder first. The permission may have been revoked."
+            return
+        }
+        activeScanSignal?.cancel()
+        val signal = CancellationSignal()
+        activeScanSignal = signal
+        folderStatus.text = "Scanning folder metadata…"
+        worker.execute {
+            val result = runCatching { folderRepository.scanMetadata(uri, signal) }
+            mainHandler.post {
+                if (isFinishing || isDestroyed) return@post
+                activeScanSignal = null
+                result.onSuccess { summary ->
+                    val state = if (summary.truncated) "Scan limit reached; result is partial." else "Metadata scan complete."
+                    val size = String.format(java.util.Locale.ROOT, "%.3f GB", summary.decimalGigabytes)
+                    folderStatus.text = buildString {
+                        append(state)
+                        append("\nFiles: ${summary.fileCount} · Folders: ${summary.directoryCount}")
+                        append("\nKnown size: $size")
+                        if (summary.unknownSizeCount > 0) append("\nUnknown file sizes: ${summary.unknownSizeCount}")
+                        if (summary.errors.isNotEmpty()) append("\nWarnings: ${summary.errors.size}")
+                    }
+                }.onFailure { error ->
+                    folderStatus.text = "Scan failed: ${error.javaClass.simpleName}"
+                }
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        activeScanSignal?.cancel()
+        worker.shutdownNow()
+        super.onDestroy()
     }
 
     private fun statusBanner(): View = TextView(this).apply {
