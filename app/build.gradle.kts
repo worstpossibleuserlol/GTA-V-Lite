@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 android {
@@ -20,7 +19,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions { jvmTarget = "17" }
+    // AGP 9.5 provides built-in Kotlin support. Its Kotlin JVM target follows
+    // compileOptions.targetCompatibility, so no separate Kotlin plugin is used.
 
     buildTypes {
         debug {
