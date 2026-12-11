@@ -73,3 +73,11 @@ profiling/private/
 # OS/editor
 .DS_Store
 Thumbs.db
+
+# Generated local reports and captures (may contain private device/path metadata)
+device-report.json
+device-compatibility-report.json
+*-device-report.json
+package-audit*.json
+performance-report*.json
+reports/private/
