@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "target_profile_not_minimum_specs",
+  "device_target": {
+    "model": "Infinix Note Edge",
+    "soc": "MediaTek Dimensity 7100",
+    "gpu": "Mali-G610 MC2",
+    "android_release": "16",
+    "abi": "arm64-v8a",
+    "ram_gb_reported": 8
+  },
+  "product_targets": {
+    "game_data_package_bytes_decimal": 24000000000,
+    "graphics_profile": "low",
+    "story_mode_priority": true,
+    "experimental_frame_cap_fps": 60
+  },
+  "unknown_until_runtime_selection": [
+    "minimum_android_sdk",
+    "required_vulkan_api_version",
+    "required_vulkan_extensions",
+    "required_texture_formats",
+    "minimum_memory_budget",
+    "supported_game_edition_and_build",
+    "required_free_install_space"
+  ],
+  "rule": "Do not convert unknown fields into guessed minimum specifications."
+}
