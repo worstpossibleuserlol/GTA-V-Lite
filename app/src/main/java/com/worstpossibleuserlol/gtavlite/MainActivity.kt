@@ -17,6 +17,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.worstpossibleuserlol.gtavlite.compat.DeviceSnapshot
+import com.worstpossibleuserlol.gtavlite.diagnostics.ThermalBudgetSnapshot
 import com.worstpossibleuserlol.gtavlite.storage.GameFolderRepository
 import java.util.concurrent.Executors
 
@@ -143,6 +144,14 @@ class MainActivity : Activity() {
                 "Android Vulkan feature",
                 if (snapshot.advertisesVulkan) "Advertised by Android; native Vulkan probe still required"
                 else "Not advertised; final status needs native Vulkan query"
+            ))
+            val budget = ThermalBudgetSnapshot.collect(this)
+            cards.addView(infoCard("Android thermal status", budget.thermalStatusLabel))
+            cards.addView(infoCard("App process memory", "${budget.processPssKb} KB PSS"))
+            cards.addView(infoCard("Native process memory", "${budget.nativePssKb} KB"))
+            cards.addView(infoCard(
+                "Android low-memory state",
+                if (budget.lowMemory) "System reports low memory" else "No low-memory warning"
             ))
         } catch (error: Exception) {
             cards.addView(infoCard("Device report", "Failed: ${error.javaClass.simpleName}"))
