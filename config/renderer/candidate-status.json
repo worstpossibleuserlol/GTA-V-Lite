@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "selected_renderer": null,
+  "target_gpu": "Mali-G610 MC2",
+  "device_status": "unverified",
+  "candidates": [
+    {
+      "id": "native-vulkan",
+      "status": "not_evaluated",
+      "runtime_api_confirmed": false,
+      "arm64_build_confirmed": false,
+      "mali_test_report": null
+    },
+    {
+      "id": "d3d11-to-vulkan",
+      "status": "research_only",
+      "runtime_api_confirmed": false,
+      "arm64_build_confirmed": false,
+      "mali_test_report": null
+    }
+  ],
+  "decision_rule": "Require exact runtime/API match, license review, ARM64 build, Vulkan feature coverage, and physical Mali test evidence."
+}
