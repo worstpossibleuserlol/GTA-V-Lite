@@ -3,146 +3,162 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101522">
-  <title>GTA V Lite — Engineering Console</title>
+  <meta name="theme-color" content="#111513">
+  <meta name="description" content="Grand Theft Auto V — Android launcher and GTA V Super Lite data setup concept.">
+  <title>Grand Theft Auto V — Android Project</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">V</div>
-        <div><div class="brand-title">GTA V Lite</div><div class="brand-subtitle">ANDROID PORT / LAB</div></div>
-      </div>
-      <div class="sidebar-label">WORKSPACE</div>
+      <button class="brand" data-go="home" aria-label="Grand Theft Auto V home">
+        <span class="brand-mark">V</span>
+        <span class="brand-copy"><strong>GRAND THEFT AUTO</strong><small>FIVE · ANDROID PROJECT</small></span>
+      </button>
+
+      <div class="sidebar-label">MAIN MENU</div>
       <nav class="nav" aria-label="Main navigation">
-        <button class="nav-item active" data-view="overview">Overview</button>
-        <button class="nav-item" data-view="compatibility">Compatibility</button>
-        <button class="nav-item" data-view="gamedata">Game data</button>
-        <button class="nav-item" data-view="graphics">Graphics</button>
-        <button class="nav-item" data-view="controls">Controls</button>
-        <button class="nav-item" data-view="diagnostics">Diagnostics</button>
+        <button class="nav-item active" data-view="home" aria-current="page"><span class="nav-number">01</span>Home</button>
+        <button class="nav-item" data-view="data"><span class="nav-number">02</span>Game data</button>
+        <button class="nav-item" data-view="graphics"><span class="nav-number">03</span>Visual settings</button>
+        <button class="nav-item" data-view="controls"><span class="nav-number">04</span>Controls</button>
+        <button class="nav-item" data-view="device"><span class="nav-number">05</span>Device status</button>
       </nav>
-      <div class="sidebar-foot"><span class="status-dot"></span><span>Research build · no game runtime</span></div>
+
+      <div class="sidebar-bottom">
+        <span class="online-dot"></span>
+        <div><strong>ANDROID ARM64</strong><small>Experimental project</small></div>
+      </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div><div class="eyebrow">DEVELOPMENT WORKSPACE</div><h1 id="page-title">Overview</h1></div>
-        <div class="top-meta"><span class="pill warning">NOT A PLAYABLE BUILD</span><span class="avatar">ARM64</span></div>
+        <div>
+          <div class="eyebrow">SAN ANDREAS <span>/</span> ANDROID EDITION</div>
+          <h1 id="page-title">Home</h1>
+        </div>
+        <div class="top-meta"><span class="build-tag">PROJECT BUILD 0.1</span><span class="runtime-tag">RUNTIME NOT INTEGRATED</span></div>
       </header>
 
-      <section class="view active" id="view-overview">
+      <section class="view active" id="view-home">
         <div class="hero">
-          <div>
-            <div class="eyebrow accent">COMPATIBILITY FIRST</div>
-            <h2>Build the foundation.<br><span>Prove the device.</span></h2>
-            <p>GTA V Lite is in research and infrastructure setup. Runtime, Vulkan integration, and game launch are not implemented.</p>
-            <button class="primary-button" data-go="compatibility">Review device compatibility</button>
-          </div>
-          <div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">V</div></div>
-        </div>
-        <div class="stat-grid">
-          <article class="stat-card"><span class="stat-label">DEVICE STATUS</span><strong class="stat-value amber">UNVERIFIED</strong><span class="stat-note">Mali-G610 MC2 target</span></article>
-          <article class="stat-card"><span class="stat-label">DATA TARGET</span><strong class="stat-value">24 GB</strong><span class="stat-note">Not packaged or measured</span></article>
-          <article class="stat-card"><span class="stat-label">FPS GOAL</span><strong class="stat-value">60</strong><span class="stat-note">Experimental, not measured</span></article>
-          <article class="stat-card"><span class="stat-label">RUNTIME</span><strong class="stat-value">NOT SET</strong><span class="stat-note">Foundation research only</span></article>
-        </div>
-        <div class="two-column">
-          <article class="panel">
-            <div class="panel-heading"><div><span class="eyebrow">TARGET DEVICE</span><h3>Infinix Note Edge</h3></div><span class="pill warning">Unverified</span></div>
-            <div class="info-list">
-              <div><span>Chipset</span><strong>Dimensity 7100</strong></div><div><span>GPU</span><strong>Mali-G610 MC2</strong></div>
-              <div><span>Android</span><strong>16</strong></div><div><span>ABI target</span><strong>ARM64</strong></div>
-              <div><span>Memory</span><strong>8 GB reported</strong></div>
+          <div class="hero-copy">
+            <div class="hero-kicker"><span></span> STORY MODE FIRST · PERFORMANCE FOCUS</div>
+            <p class="hero-app-name">GRAND THEFT AUTO V</p>
+            <h2>SUPER <em>LITE</em></h2>
+            <p class="hero-description">A lightweight Android project for the full GTA V experience. The launcher and compatibility work come first.</p>
+            <div class="hero-actions">
+              <button class="primary-button" data-go="data">GAME DATA SETUP <span>↗</span></button>
+              <button class="ghost-button" data-go="device">CHECK DEVICE</button>
             </div>
+          </div>
+          <div class="edition-card">
+            <span class="edition-label">SUPER LITE DATA TARGET</span>
+            <strong>6<span>GB</span></strong>
+            <div class="edition-rule"></div>
+            <p>Experimental target<br><b>Not packaged yet</b></p>
+            <span class="edition-status">DATA BUILD · NOT READY</span>
+          </div>
+          <div class="hero-credit">ORIGINAL PROJECT ARTWORK · NOT AN IN-GAME SCREENSHOT</div>
+        </div>
+
+        <div class="quick-stats">
+          <article><span>APP NAME</span><strong>Grand Theft Auto V</strong><small>Android application</small></article>
+          <article><span>DATA EDITION</span><strong>GTA V Super Lite</strong><small>6 GB target · unverified</small></article>
+          <article><span>DEVICE TARGET</span><strong>Infinix Note Edge</strong><small>Dimensity 7100 · Mali-G610 MC2</small></article>
+          <article><span>PERFORMANCE GOAL</span><strong>60 FPS</strong><small>Experimental · not measured</small></article>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">PROJECT ACCESS</span><h2>Choose a section</h2></div><span class="section-index">01 — 04</span></div>
+        <div class="feature-grid">
+          <button class="feature-card feature-data" data-go="data"><span class="feature-index">01 / DATA</span><strong>GTA V Super Lite</strong><small>Inspect the 6 GB package target and local import plan.</small><span class="feature-link">OPEN DATA SETUP ↗</span></button>
+          <button class="feature-card feature-visuals" data-go="graphics"><span class="feature-index">02 / VISUALS</span><strong>Graphics profile</strong><small>Preview low-quality performance settings.</small><span class="feature-link">VIEW SETTINGS ↗</span></button>
+          <button class="feature-card feature-device" data-go="device"><span class="feature-index">03 / DEVICE</span><strong>Compatibility</strong><small>Review the target phone and unverified requirements.</small><span class="feature-link">VIEW DEVICE ↗</span></button>
+          <button class="feature-card feature-controls" data-go="controls"><span class="feature-index">04 / INPUT</span><strong>Touch controls</strong><small>See the planned mobile control layout.</small><span class="feature-link">VIEW CONTROLS ↗</span></button>
+        </div>
+        <div class="launch-notice"><span class="notice-mark">!</span><div><strong>GAME RUNTIME NOT AVAILABLE</strong><p>This is a launcher UI prototype, not a playable GTA V build. The actual game runtime has not been integrated.</p></div></div>
+      </section>
+
+      <section class="view" id="view-data">
+        <div class="view-heading"><span class="eyebrow">LOCAL CONTENT</span><h2>GTA V Super Lite</h2><p>The game-data package is separate from the Android application named Grand Theft Auto V.</p></div>
+        <div class="data-layout">
+          <article class="data-target-panel">
+            <span class="eyebrow">EXPERIMENTAL PACKAGE TARGET</span>
+            <div class="data-number">6<small>GB</small></div>
+            <div class="target-meter"><span></span></div>
+            <div class="target-meta"><span>0 bytes verified</span><strong>NOT BUILT</strong></div>
+            <p>6 GB is a target only. No game-data package exists yet, and the full GTA V experience has not been proven to fit this size.</p>
+            <button class="primary-button" id="import-demo">PREVIEW DATA IMPORT <span>↗</span></button>
+            <p class="inline-message" id="import-message" role="status">Folder selection is not connected in this prototype.</p>
           </article>
           <article class="panel">
-            <div class="panel-heading"><div><span class="eyebrow">CURRENT PHASE</span><h3>Foundation setup</h3></div><span class="pill neutral">Stage 0</span></div>
-            <div class="check-row"><span class="check-icon done">✓</span><div><strong>Repository structure</strong><small>Documentation and workstreams</small></div></div>
-            <div class="check-row"><span class="check-icon pending">•</span><div><strong>Vulkan capability probe</strong><small>Not implemented</small></div></div>
-            <div class="check-row"><span class="check-icon pending">•</span><div><strong>Native runtime</strong><small>Not selected</small></div></div>
-            <div class="check-row"><span class="check-icon pending">•</span><div><strong>Android launcher</strong><small>UI concept only</small></div></div>
+            <div class="panel-heading"><div><span class="eyebrow">IMPORT PIPELINE</span><h3>Planned validation</h3></div><span class="status-tag">NOT IMPLEMENTED</span></div>
+            <div class="pipeline-row"><span>01</span><div><strong>Select a local folder</strong><small>Android Storage Access Framework</small></div></div>
+            <div class="pipeline-row"><span>02</span><div><strong>Read-only inventory</strong><small>File sizes, paths and package structure</small></div></div>
+            <div class="pipeline-row"><span>03</span><div><strong>Integrity verification</strong><small>Checksums and runtime-version checks</small></div></div>
+            <div class="pipeline-row"><span>04</span><div><strong>Compatibility report</strong><small>Missing required data and storage estimate</small></div></div>
           </article>
         </div>
-      </section>
-
-      <section class="view" id="view-compatibility">
-        <div class="section-intro"><span class="eyebrow accent">DEVICE QUALIFICATION</span><h2>Compatibility report</h2><p>All fields below are targets or unknowns until a physical-device probe records evidence.</p></div>
-        <div class="notice warning-notice"><strong>GPU compatibility has not been verified.</strong><span>ARM64 and Vulkan availability alone do not prove that the selected renderer works on Mali-G610 MC2.</span></div>
-        <div class="panel">
-          <div class="panel-heading"><h3>Hardware profile</h3><span class="pill warning">Not tested</span></div>
-          <div class="info-list">
-            <div><span>Device</span><strong>Infinix Note Edge (X6887)</strong></div><div><span>SoC</span><strong>MediaTek Dimensity 7100</strong></div>
-            <div><span>GPU</span><strong>Mali-G610 MC2</strong></div><div><span>Android</span><strong>16</strong></div>
-            <div><span>CPU ABI</span><strong>arm64-v8a target</strong></div><div><span>Vulkan API</span><strong class="muted">Unknown — probe required</strong></div>
-            <div><span>Driver version</span><strong class="muted">Unknown — probe required</strong></div><div><span>Required extensions</span><strong class="muted">Not measured</strong></div>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="panel-heading"><h3>Qualification checklist</h3><span class="pill neutral">0 / 6 verified</span></div>
-          <div class="check-row"><span class="check-icon pending">•</span><div><strong>ARM64 ABI confirmed</strong><small>Awaiting on-device report</small></div></div>
-          <div class="check-row"><span class="check-icon pending">•</span><div><strong>Vulkan device enumerated</strong><small>Awaiting Vulkan probe</small></div></div>
-          <div class="check-row"><span class="check-icon pending">•</span><div><strong>Required features and formats</strong><small>Runtime requirements not yet known</small></div></div>
-          <div class="check-row"><span class="check-icon pending">•</span><div><strong>Renderer surface presentation</strong><small>Renderer not selected</small></div></div>
-          <div class="check-row"><span class="check-icon pending">•</span><div><strong>Game startup</strong><small>No game runtime integrated</small></div></div>
-          <div class="check-row"><span class="check-icon pending">•</span><div><strong>Sustained gameplay and thermals</strong><small>Not tested</small></div></div>
-        </div>
-      </section>
-
-      <section class="view" id="view-gamedata">
-        <div class="section-intro"><span class="eyebrow accent">LOCAL CONTENT</span><h2>Game-data setup</h2><p>Future builds will inspect a user-selected local folder. This prototype does not read or upload files.</p></div>
-        <div class="notice warning-notice"><strong>No game files are included.</strong><span>Use only files you are legally entitled to use. Never add game data to this public repository.</span></div>
-        <div class="panel">
-          <div class="panel-heading"><h3>Package target</h3><span class="pill warning">Not achieved</span></div>
-          <div class="big-number">24 <small>GB target</small></div>
-          <div class="meter"><span style="width:0%"></span></div>
-          <p class="muted">No package exists yet. The final byte count and content completeness must be measured together.</p>
-          <button class="secondary-button" id="import-demo">Preview folder-selection flow</button>
-          <p class="inline-message" id="import-message" role="status">Folder selection is not connected in this browser prototype.</p>
-        </div>
-        <div class="panel">
-          <h3>Import validation plan</h3>
-          <div class="check-row"><span class="check-icon pending">1</span><div><strong>Select local folder</strong><small>Android Storage Access Framework integration planned</small></div></div>
-          <div class="check-row"><span class="check-icon pending">2</span><div><strong>Read-only structure scan</strong><small>No file modification or upload</small></div></div>
-          <div class="check-row"><span class="check-icon pending">3</span><div><strong>Version and integrity check</strong><small>Must match the chosen runtime baseline</small></div></div>
-          <div class="check-row"><span class="check-icon pending">4</span><div><strong>Report size and missing files</strong><small>Exact bytes, not an estimated progress bar</small></div></div>
-        </div>
+        <div class="notice"><strong>Game files are not included.</strong><span>This public project does not store or distribute Rockstar game data. Future import support must operate on local files the user is legally entitled to use.</span></div>
       </section>
 
       <section class="view" id="view-graphics">
-        <div class="section-intro"><span class="eyebrow accent">PROPOSED SETTINGS</span><h2>Graphics profile</h2><p>These controls are a design preview. They do not change a real game renderer.</p></div>
-        <div class="panel">
-          <div class="panel-heading"><h3>Low — performance first</h3><span class="pill warning">Proposed</span></div>
-          <label class="setting-row"><span><strong>Render scale</strong><small>Prototype display value only</small></span><input type="range" min="50" max="100" value="75" id="scale"></label>
-          <div class="range-value"><span>Render scale</span><strong id="scale-value">75%</strong></div>
+        <div class="view-heading"><span class="eyebrow">VISUAL CONFIGURATION</span><h2>Graphics profile</h2><p>These are interface previews only. They do not affect a game renderer.</p></div>
+        <div class="panel settings-panel">
+          <div class="panel-heading"><div><span class="eyebrow">PRESET 01</span><h3>Low · performance first</h3></div><span class="status-tag">PROPOSED</span></div>
+          <label class="setting-row"><span><strong>Render scale</strong><small>Preview value only</small></span><input type="range" min="50" max="100" value="70" id="scale"></label>
+          <div class="range-value"><span>Render resolution</span><strong id="scale-value">70%</strong></div>
           <label class="setting-row"><span><strong>Frame-rate target</strong><small>Experimental ceiling, not guaranteed</small></span><select id="fps"><option>30 FPS</option><option>45 FPS</option><option selected>60 FPS</option></select></label>
           <label class="setting-row"><span><strong>Dynamic resolution</strong><small>Future renderer feature</small></span><input type="checkbox" checked id="dynamic"></label>
-          <button class="secondary-button" id="reset-graphics">Reset preview settings</button>
+          <button class="secondary-button" id="reset-graphics">RESET PREVIEW</button>
           <p class="inline-message" id="graphics-message" role="status">No settings are sent to a game runtime.</p>
         </div>
       </section>
 
       <section class="view" id="view-controls">
-        <div class="section-intro"><span class="eyebrow accent">INPUT DESIGN</span><h2>Touch & controller</h2><p>Input mapping is planned independently of the game engine.</p></div>
-        <div class="two-column">
-          <article class="panel"><div class="panel-heading"><h3>Touch layout</h3><span class="pill neutral">Design phase</span></div><div class="control-preview"><div class="stick">L</div><div class="action-stack"><span>Y</span><span>X</span><span>B</span><span>A</span></div></div><p class="muted">Safe-area guides, movable buttons, opacity, and separate on-foot/vehicle layouts are planned.</p></article>
-          <article class="panel"><div class="panel-heading"><h3>Physical controller</h3><span class="pill neutral">Not connected</span></div><div class="info-list"><div><span>Device detection</span><strong>Not implemented</strong></div><div><span>Button mapping</span><strong>Planned</strong></div><div><span>Calibration</span><strong>Planned</strong></div><div><span>Reconnect handling</span><strong>Planned</strong></div></div></article>
+        <div class="view-heading"><span class="eyebrow">MOBILE INPUT</span><h2>Touch controls</h2><p>A planned layout for on-foot and vehicle gameplay. No input is connected yet.</p></div>
+        <div class="control-layout">
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">LAYOUT PREVIEW</span><h3>On-foot controls</h3></div><span class="status-tag">CONCEPT</span></div>
+            <div class="phone-preview"><div class="phone-top"></div><div class="left-stick">L</div><div class="right-actions"><span>Y</span><span>X</span><span>B</span><span>A</span></div><div class="phone-bottom">TOUCH LAYOUT PREVIEW</div></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">INPUT SUPPORT</span><h3>Controller</h3></div><span class="status-tag">NOT CONNECTED</span></div>
+            <div class="pipeline-row"><span>01</span><div><strong>Controller detection</strong><small>Not implemented</small></div></div>
+            <div class="pipeline-row"><span>02</span><div><strong>Button mapping</strong><small>Planned</small></div></div>
+            <div class="pipeline-row"><span>03</span><div><strong>Dead-zone calibration</strong><small>Planned</small></div></div>
+            <div class="pipeline-row"><span>04</span><div><strong>Reconnect handling</strong><small>Planned</small></div></div>
+          </article>
         </div>
       </section>
 
-      <section class="view" id="view-diagnostics">
-        <div class="section-intro"><span class="eyebrow accent">ENGINEERING TELEMETRY</span><h2>Diagnostics</h2><p>No real device metrics are available in this prototype.</p></div>
-        <div class="stat-grid">
-          <article class="stat-card"><span class="stat-label">FPS</span><strong class="stat-value">—</strong><span class="stat-note">No runtime</span></article>
-          <article class="stat-card"><span class="stat-label">GPU DRIVER</span><strong class="stat-value">—</strong><span class="stat-note">Not queried</span></article>
-          <article class="stat-card"><span class="stat-label">MEMORY</span><strong class="stat-value">—</strong><span class="stat-note">Not queried</span></article>
-          <article class="stat-card"><span class="stat-label">THERMALS</span><strong class="stat-value">—</strong><span class="stat-note">Not queried</span></article>
+      <section class="view" id="view-device">
+        <div class="view-heading"><span class="eyebrow">HARDWARE QUALIFICATION</span><h2>Device status</h2><p>These are the reported target specifications, not a successful compatibility result.</p></div>
+        <div class="device-layout">
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">TARGET PHONE</span><h3>Infinix Note Edge</h3></div><span class="status-tag warn">UNVERIFIED</span></div>
+            <div class="info-list">
+              <div><span>Model</span><strong>X6887</strong></div>
+              <div><span>Chipset</span><strong>MediaTek Dimensity 7100</strong></div>
+              <div><span>GPU</span><strong>Mali-G610 MC2</strong></div>
+              <div><span>Android</span><strong>16</strong></div>
+              <div><span>CPU ABI</span><strong>arm64-v8a target</strong></div>
+              <div><span>RAM</span><strong>8 GB reported</strong></div>
+              <div><span>Vulkan driver</span><strong class="muted">Not measured</strong></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">QUALIFICATION GATES</span><h3>What remains to prove</h3></div><span class="status-tag">0 / 5</span></div>
+            <div class="pipeline-row"><span>01</span><div><strong>Vulkan inventory</strong><small>Probe not run on device</small></div></div>
+            <div class="pipeline-row"><span>02</span><div><strong>Renderer presentation</strong><small>Renderer not selected</small></div></div>
+            <div class="pipeline-row"><span>03</span><div><strong>Runtime startup</strong><small>No GTA V runtime integrated</small></div></div>
+            <div class="pipeline-row"><span>04</span><div><strong>Game-data validation</strong><small>No compatible package available</small></div></div>
+            <div class="pipeline-row"><span>05</span><div><strong>Sustained performance</strong><small>FPS and thermal testing not done</small></div></div>
+          </article>
         </div>
-        <div class="panel"><h3>Diagnostic pipeline</h3><div class="check-row"><span class="check-icon pending">•</span><div><strong>Capture startup stage</strong><small>Planned</small></div></div><div class="check-row"><span class="check-icon pending">•</span><div><strong>Record frame-time history</strong><small>Planned</small></div></div><div class="check-row"><span class="check-icon pending">•</span><div><strong>Redact private paths and identifiers</strong><small>Required before export</small></div></div><div class="check-row"><span class="check-icon pending">•</span><div><strong>User-previewed report export</strong><small>Planned; no automatic upload</small></div></div></div>
       </section>
 
-      <footer class="footer">GTA V Lite engineering prototype · No game content · No runtime · Compatibility not established</footer>
+      <footer class="footer"><span>GRAND THEFT AUTO V · ANDROID PROJECT</span><span>UI CONCEPT 0.1 · NO GAME RUNTIME · NO GAME DATA</span></footer>
     </main>
   </div>
   <script src="app.js"></script>
